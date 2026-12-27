@@ -10,31 +10,49 @@ The dock waited 0.25 seconds after the extension was loaded and then built itsel
 
 ## The change
 
-At login the dock is now built as soon as its settings files are read. The screen is still fading in from the dark then, and a hang is harder to see. If you turn the extension on later, everything is as before.
+1. **Start earlier:** At login the dock is built as soon as its settings files are read. The screen is still fading in from the dark then ([pull request 412](https://github.com/icedman/dash2dock-lite/pull/412)).
+2. **Fill it out of sight:** When an icon is added, GNOME often styles its neighbours again too. With a visible dock this adds up, so it is filled while hidden.
+3. **Show it in small steps:** Then one icon after the other is added, whenever GNOME has nothing else to do. GNOME can draw frames in between ([pull request 413](https://github.com/icedman/dash2dock-lite/pull/413), together with point 2).
 
-The code is in [`extension.js`](../extension.js) and [`compat.js`](../compat.js).
+You see none of this, the dock appears as always. If you turn the extension on later, it is built the same way.
+
+The code is in [`extension.js`](../extension.js), [`dock.js`](../dock.js) and [`compat.js`](../compat.js).
 
 ## What it brings
 
-A separate GNOME 51.2 test session at 2560x1600 with only this extension, five logins each. Counted are pauses in the picture of more than 33 ms, from shortly before the desktop on:
+Measured on 27 December 2026 in a separate GNOME 51.2 test session at 2560x1600.
 
-| | Logins with a pause | Longest pause |
+**On the desktop**, with only this extension, 20 logins each. Counted are hangs of more than 28 ms:
+
+| | Logins with a hang | Longest hang |
 |---|---|---|
-| Original | 5 of 5 | 90 ms |
-| This fork | 0 of 5 | – |
+| Original | 13 of 20 | 113 ms |
+| This fork | 0 of 20 | – |
 
-On a MacBook Pro 13" 2020 with Fedora 45, an earlier version of this change was used together with [the same idea for Blur my Shell](https://github.com/mordu646/blur-my-shell/blob/master/docs/smoother-login.md). A stutter was still there but clearly more pleasant than before.
+**During the fade-in**, the longest pause in the picture, median of 15 logins each:
+
+| | Point 1 only | This fork |
+|---|---|---|
+| Together with Blur my Shell | 74 ms | 30 ms |
+| Together with four other extensions | 125 ms | 104 ms |
+
+With only the dock, point 1 is already enough.
+
+On a MacBook Pro 13" 2020 with Fedora 45, together with [the same idea for Blur my Shell](https://github.com/mordu646/blur-my-shell/blob/master/docs/smoother-login.md), this made the login clearly smoother once more. That was a version shortly before this one.
 
 ## The downsides
 
-- **The work does not go away.** It falls into the fade-in from the dark, which can stutter more.
-- **With several extensions it does not always fit in there.** The [Blur my Shell notes](https://github.com/mordu646/blur-my-shell/blob/master/docs/smoother-login.md) have the numbers for both together.
+- **The work does not go away.** It falls into the fade-in from the dark, which can still stutter a little with several extensions.
+- **It is no guarantee.** If the computer is very busy at login, some of it still reaches the desktop.
+- **Filling the dock uses an internal GNOME function** (`Dash._redisplay`). Should it ever be missing, the dock is built as with point 1 alone.
 
 ## What was tested
 
 - The `icon-size` from `config.json` is applied at login. The dock has the same size and number of icons as in the original.
-- Turning the extension off during startup, off and on later, and locking and unlocking.
-- **Not tested:** several monitors, a `docks` list in `config.json`, and GNOME 45 to 50.
+- The look, the icon positions and the movement under the pointer are the same as before.
+- Turning the extension off and on, also in the middle of the setup.
+- Locking and unlocking, so far only with point 1.
+- **Not tested:** several monitors, a dock at the side, autohide, a `docks` list in `config.json`, and GNOME 45 to 50.
 
 ## Install
 
