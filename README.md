@@ -1,5 +1,8 @@
 # Dash2Dock Animated
 
+> **Fork** by mordu of [icedman/dash2dock-lite](https://github.com/icedman/dash2dock-lite). It changes one thing: at login the dock is set up while the screen is still fading in, so the desktop stutters less. Offered to the original in [pull request 412](https://github.com/icedman/dash2dock-lite/pull/412).
+> 📖 [What was changed and why](docs/smoother-login.md) · 🇩🇪 [Auf Deutsch](docs/smoother-login.de.md)
+
 A GNOME Shell 40+ Extension
 
 [!["Buy Me A Coffee"](https://raw.githubusercontent.com/icedman/dash2dock-lite/main/docs/support-coffee.png)](https://www.buymeacoffee.com/icedman)
