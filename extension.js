@@ -26,6 +26,7 @@ import St from 'gi://St';
 import Shell from 'gi://Shell';
 import Graphene from 'gi://Graphene';
 import Gio from 'gi://Gio';
+import Clutter from 'gi://Clutter';
 import GLib from 'gi://GLib';
 import { loadFile } from './utils.js';
 
@@ -339,7 +340,14 @@ export default class Dash2DockLiteExt extends Extension {
       const timer = this._loTimer;
       configLoaded.then(() => {
         // unless disabled in the meantime
-        if (timer === this._loTimer) this.startUp();
+        if (timer !== this._loTimer) return;
+        // Let a frame through first, but do not queue up behind the idle
+        // callbacks of a busy login.
+        this._startUpId = GLib.idle_add(Clutter.PRIORITY_REDRAW + 10, () => {
+          this._startUpId = 0;
+          this.startUp();
+          return GLib.SOURCE_REMOVE;
+        });
       });
       return;
     }
@@ -356,6 +364,9 @@ export default class Dash2DockLiteExt extends Extension {
       hi: this._hiTimer,
       lo: this._loTimer,
     };
+
+    if (this._startUpId) GLib.source_remove(this._startUpId);
+    this._startUpId = 0;
 
     this._timer?.shutdown();
     this._hiTimer?.shutdown();
