@@ -66,21 +66,23 @@ Eine weitere Änderung sollte es noch runder machen und hat es verschlimmert.
 
 ## Installieren
 
-Diese Fassung nennt GNOME 51 noch nicht. Dort lädt GNOME sie nur, wenn die Versionsprüfung aus ist, und das gilt dann für alle deine Erweiterungen:
+Das Paket ist für GNOME 45 bis 51, getestet ist aber nur 51 (Fedora 45). Die Anpassungen des Originals für GNOME 51 sind dabei.
 
 ```bash
-gsettings set org.gnome.shell disable-extension-version-validation true
+curl -LO https://github.com/mordu646/dash2dock-lite/releases/download/v50.1-mordu.1/dash2dock-lite-mordu.zip
+gnome-extensions install --force dash2dock-lite-mordu.zip
 ```
 
-Du brauchst `git`, `make` und `glib2-devel`. `make install` ersetzt ein installiertes Dash2Dock Animated:
+Ab- und wieder anmelden, dann:
 
 ```bash
-git clone https://github.com/mordu646/dash2dock-lite.git
-cd dash2dock-lite
-make install
+gnome-extensions enable dash2dock-lite@icedman.github.com
 ```
 
-Danach ab- und wieder anmelden.
+- **Es ist eine Vorabversion.** Das Paket hat die Test-Sitzung bestanden, lief aber noch auf keinem echten Rechner. Der Code für die Anmeldung ist derselbe wie auf dem MacBook, neu sind hier die Anpassungen des Originals für GNOME 51.
+- **Es ersetzt das Original.** Beide haben dieselbe Kennung, darum kann nur eins installiert sein. Deine Einstellungen bleiben.
+- **Automatische Updates gibt es nicht.** Neue Fassungen stehen bei den [Releases](https://github.com/mordu646/dash2dock-lite/releases). Installierst du das Original neu, ersetzt es diese hier.
+- **Entfernen:** `gnome-extensions uninstall dash2dock-lite@icedman.github.com`
 
 ---
 Die Idee kam von Nic (mordu). Dash2Dock Animated ist von [icedman und Mitwirkenden](https://github.com/icedman/dash2dock-lite) und steht unter der [GPL-3.0](../LICENSE).

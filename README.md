@@ -1,7 +1,7 @@
 # Dash2Dock Animated
 
 > **Fork** by mordu of [icedman/dash2dock-lite](https://github.com/icedman/dash2dock-lite). It changes one thing: at login the dock is set up earlier, out of sight and in small steps, so the login is smoother. The earlier start is offered to the original in [pull request 412](https://github.com/icedman/dash2dock-lite/pull/412). [Pull request 413](https://github.com/icedman/dash2dock-lite/pull/413) with the small steps was withdrawn, because one part of it made things worse on a real laptop. That part is not in this fork any more.
-> 📖 [What was changed and why](docs/smoother-login.md) · 🇩🇪 [Auf Deutsch](docs/smoother-login.de.md)
+> 📖 [What was changed and why](docs/smoother-login.md) · 🇩🇪 [Auf Deutsch](docs/smoother-login.de.md) · 📦 [Install this fork](docs/smoother-login.md#install)
 
 A GNOME Shell 40+ Extension
 
@@ -56,6 +56,8 @@ If you prefer strictly human-maintained code, feel free to skip this extension. 
 * GNOME Shell (version 42+)
 
 ### Installation
+
+> The commands below install the **original**. For this fork, see [its own instructions](docs/smoother-login.md#install).
 
 #### Quick Install (Recommended)
 

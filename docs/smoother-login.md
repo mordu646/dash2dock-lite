@@ -66,21 +66,23 @@ One more change was meant to make it even smoother and made it worse.
 
 ## Install
 
-This version does not list GNOME 51 yet. There, GNOME loads it only with its version check turned off, which applies to all your extensions:
+The package is for GNOME 45 to 51, but was only tested with 51 (Fedora 45). It includes the original's changes for GNOME 51.
 
 ```bash
-gsettings set org.gnome.shell disable-extension-version-validation true
+curl -LO https://github.com/mordu646/dash2dock-lite/releases/download/v50.1-mordu.1/dash2dock-lite-mordu.zip
+gnome-extensions install --force dash2dock-lite-mordu.zip
 ```
 
-You need `git`, `make` and `glib2-devel`. `make install` replaces an installed Dash2Dock Animated:
+Log out and back in, then:
 
 ```bash
-git clone https://github.com/mordu646/dash2dock-lite.git
-cd dash2dock-lite
-make install
+gnome-extensions enable dash2dock-lite@icedman.github.com
 ```
 
-Then log out and back in.
+- **It is a pre-release.** This package passed the test session, but has not run on a real computer yet. The dock's login code is the same as on the MacBook, the original's GNOME 51 changes are new here.
+- **It takes the place of the original.** Both have the same ID, so only one can be installed, and your settings stay.
+- **There are no automatic updates.** New versions are on the [releases page](https://github.com/mordu646/dash2dock-lite/releases). If you install the original again, it replaces this one.
+- **To remove it:** `gnome-extensions uninstall dash2dock-lite@icedman.github.com`
 
 ---
 The idea came from Nic (mordu). Dash2Dock Animated is by [icedman and contributors](https://github.com/icedman/dash2dock-lite), under the [GPL-3.0](../LICENSE).
